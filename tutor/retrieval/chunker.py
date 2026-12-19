@@ -11,7 +11,8 @@ import re
 from dataclasses import dataclass, field, asdict
 
 # Sections that are just link lists / noise and should not become chunks
-NOISE_HEADINGS = ("practice problems", "problems", "other sources", "references", "related articles")
+NOISE_HEADINGS = ("practice problems", "problems", "other sources", "references", "related articles",
+                  "related problems in online judges", "references, bibliography and other sources")
 
 
 @dataclass
@@ -56,7 +57,9 @@ def get_title(markdown: str, default: str) -> str:
 
 
 def is_noise_heading(heading: str) -> bool:
-    return heading.strip().lower() in NOISE_HEADINGS
+    h = heading.strip().lower().rstrip(":").strip()
+    h = h.replace("practise", "practice")
+    return h in NOISE_HEADINGS
 
 
 # ----------------------------------------------------------------------------
@@ -71,7 +74,13 @@ def chunk_fixed_size(text: str, size: int = 1000, overlap: int = 100) -> list[st
     # TODO (Task 1, Level 1)
     # Hint: step = size - overlap. Loop `start` over range(0, len(text), step) and take
     #       text[start:start + size]. Stop once a piece reaches the end of the text.
-    raise NotImplementedError("Task 1 Level 1: chunk_fixed_size")
+    step = size - overlap
+    pieces = []
+    for start in range(0, len(text), step):
+        pieces.append(text[start:start + size])
+        if start + size >= len(text):
+            break
+    return pieces
 
 
 # ----------------------------------------------------------------------------
@@ -104,7 +113,33 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
     #             (append a marker like ("__noise__", []) for noise so its lines go nowhere useful)
     #       - otherwise append the line to the LAST section's list of lines
     #   finally join each section's lines with "\n", strip, and keep non-noise, non-empty ones.
-    raise NotImplementedError("Task 1 Level 2: split_into_sections")
+    sections = [("Introduction", [])]
+    current_h2 = ""
+    h2_is_noise = False
+    in_code = False
+    for line in markdown.splitlines():
+        if line.strip().startswith("```"):
+            in_code = not in_code
+        elif not in_code and line.startswith("# "):
+            continue
+        elif not in_code and line.startswith("## "):
+            current_h2 = line[3:].strip()
+            h2_is_noise = is_noise_heading(current_h2)
+            sections.append(("__noise__" if h2_is_noise else current_h2, []))
+            continue
+        elif not in_code and line.startswith("### "):
+            h3 = line[4:].strip()
+            noise = h2_is_noise or is_noise_heading(h3)
+            path = f"{current_h2} > {h3}" if current_h2 else h3
+            sections.append(("__noise__" if noise else path, []))
+            continue
+        sections[-1][1].append(line)
+    out = []
+    for path, lines in sections:
+        body = "\n".join(lines).strip()
+        if path != "__noise__" and body:
+            out.append((path, body))
+    return out
 
 
 # ----------------------------------------------------------------------------
@@ -124,7 +159,14 @@ def merge_small_sections(sections: list[tuple[str, str]], min_chars: int = 300) 
     # Build a new list `merged` of [path, body] pairs (lists, so you can edit them).
     # For each (path, body): glue it onto merged[-1] if body is small OR merged[-1] is small,
     # otherwise start a new entry. Return a list of tuples.
-    raise NotImplementedError("Task 1 Level 3: merge_small_sections")
+    merged = []
+    for path, body in sections:
+        if merged and (len(body) < min_chars or len(merged[-1][1]) < min_chars):
+            merged[-1][0] += " + " + path
+            merged[-1][1] += "\n\n" + body
+        else:
+            merged.append([path, body])
+    return [tuple(m) for m in merged]
 
 
 def _blocks(body: str) -> list[str]:
@@ -151,7 +193,18 @@ def split_large_section(body: str, max_chars: int = 2500) -> list[str]:
     # Use the helper _blocks(body): it gives you paragraphs, with code blocks kept whole.
     # Add blocks to a `current` part until adding the next one would go over max_chars,
     # then start a new part.
-    raise NotImplementedError("Task 1 Level 3: split_large_section")
+    parts, current, current_len = [], [], 0
+    for block in _blocks(body):
+        extra = len(block) + (2 if current else 0)
+        if current and current_len + extra > max_chars:
+            parts.append("\n\n".join(current))
+            current, current_len = [block], len(block)
+        else:
+            current.append(block)
+            current_len += extra
+    if current:
+        parts.append("\n\n".join(current))
+    return parts
 
 
 # ----------------------------------------------------------------------------
