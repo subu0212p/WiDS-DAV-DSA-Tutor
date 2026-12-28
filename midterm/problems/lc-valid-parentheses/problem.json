@@ -1,0 +1,26 @@
+{
+  "id": "lc-valid-parentheses",
+  "title": "Valid Parentheses (LeetCode format)",
+  "statement": "Given a string s of the characters ()[]{}, return true if every bracket is closed by the same type in the right order. Method: isValid(s).",
+  "input_format": "LeetCode custom testcase: s as a JSON string on one line.",
+  "output_format": "true or false.",
+  "constraints": "1 <= len(s) <= 10^4",
+  "samples": [
+    {
+      "input": "\"()[]{}\"\n",
+      "output": "true\n"
+    },
+    {
+      "input": "\"(]\"\n",
+      "output": "false\n"
+    },
+    {
+      "input": "\"((\"\n",
+      "output": "false\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 10000,
+  "growth": "O(n) or O(n log n)"
+}

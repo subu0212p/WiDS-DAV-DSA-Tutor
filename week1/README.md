@@ -41,7 +41,7 @@ New words? Every one of them is in the **[glossary](../glossary.md)**.
 
 - ❌ Training or fine-tuning any model (we *use* models this week)
 - ❌ Running students' code (that's Week 2)
-- ❌ Hints, agents or a web app (Weeks 3–4)
+- ❌ Agents (Week 2), hints or a web app (Weeks 3–4)
 - ❌ Using LangChain/LlamaIndex. We build every piece ourselves, so you understand what those libraries do inside.
 
 ---

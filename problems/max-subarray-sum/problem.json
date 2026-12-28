@@ -1,0 +1,22 @@
+{
+  "id": "max-subarray-sum",
+  "title": "Maximum subarray sum",
+  "statement": "Given an array of integers, find the largest possible sum of a non-empty contiguous subarray.",
+  "input_format": "First line: n. Second line: n integers a1..an.",
+  "output_format": "One integer: the maximum subarray sum.",
+  "constraints": "1 <= n <= 2*10^5, |ai| <= 10^9",
+  "samples": [
+    {
+      "input": "5\n-2 1 -3 4 2\n",
+      "output": "6\n"
+    },
+    {
+      "input": "3\n-5 -1 -7\n",
+      "output": "-1\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

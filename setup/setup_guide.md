@@ -119,6 +119,78 @@ You should see something like `OK: 164 articles`.
 
 ---
 
+## Week 2: C++ and Windows
+
+In Week 2 the tutor also runs C++ code, using g++ with sanitizers (checks that turn silent C++ bugs into clear errors). Do this once, at the start of Week 2. It takes about 15 minutes.
+
+### Install g++
+
+- **Ubuntu or WSL:** `sudo apt update && sudo apt install -y g++`
+- **macOS:** `xcode-select --install`. This installs Apple's compiler, which answers to the name `g++` and supports the sanitizers we use.
+- **Windows:** use **WSL**. The MinGW version of g++ for Windows does not include sanitizers, so the C++ tests would fail. To set up WSL, run `wsl --install` in PowerShell as administrator, restart, open "Ubuntu" from the Start menu, then clone your fork and redo Steps 3 to 6 **inside** Ubuntu. VS Code's "WSL" extension lets you edit those files normally. Microsoft's guide: https://learn.microsoft.com/en-us/windows/wsl/install
+- **Google Colab:** g++ is already installed. Option B works as is.
+
+### Check that the sanitizers work
+
+Save this as `overflow.cpp`:
+
+```cpp
+#include <iostream>
+int main() {
+    int big = 2147483647;
+    int x = big + 1;
+    std::cout << x << "\n";
+}
+```
+
+Then run:
+
+```bash
+g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all overflow.cpp -o overflow
+./overflow
+```
+
+You should see a line with **"runtime error: signed integer overflow"**. If you do, you are ready. If the compile fails with "cannot find -lasan" or similar, your g++ has no sanitizers: use WSL (Windows) or ask on the group.
+
+If your compiler has a different name, set it before running the tests, for example `export CXX=g++-13`.
+
+### Windows and the memory and output limits
+
+The sandbox's memory and output limits use Linux and macOS features that Windows does not have. On Windows without WSL, those tests are **skipped**, not failed. With WSL everything works.
+
+Docker is reading only this week, so you do not need to install it.
+
+### Ollama: a model on your own laptop (for Task 5)
+
+The tutor's brain runs locally with Ollama, so no API key and no internet are needed once the model is downloaded.
+
+1. Install Ollama from https://ollama.com/download (Windows, macOS and Linux). On WSL, install it **inside Ubuntu** with `sudo apt install -y zstd` and then `curl -fsSL https://ollama.com/install.sh | sh`, so the tutor finds it at `localhost:11434`. (The Windows app is not reachable from WSL at `localhost` unless WSL's mirrored networking is on: https://learn.microsoft.com/windows/wsl/networking)
+2. Pick a model by your laptop's RAM and download it (the download sizes are approximate; check the model's page):
+
+| Your RAM | Model | Command | Download |
+|---|---|---|---|
+| 8 GB | Qwen2.5-Coder 3B (or 1.5B if 3B is slow) | `ollama pull qwen2.5-coder:3b` | about 2 GB |
+| 8 to 16 GB | Qwen3.5 4B (the default we test with) | `ollama pull qwen3.5:4b` | about 3.5 GB |
+| 16 GB or more | Qwen3.5 9B | `ollama pull qwen3.5:9b` | about 7 GB |
+| 32 GB or more | Qwen3-Coder 30B | `ollama pull qwen3-coder:30b` | about 19 GB |
+
+Model pages: https://ollama.com/library/qwen3.5 , https://ollama.com/library/qwen2.5-coder , https://ollama.com/library/qwen3-coder
+
+3. Check it works: `ollama run qwen3.5:4b "Reply with the word ready"`.
+4. Put these lines in your `.env` (use the model you pulled):
+
+```
+LLM_BASE_URL=http://localhost:11434/v1
+LLM_API_KEY=
+LLM_MODEL=qwen3.5:4b
+```
+
+5. Try the tutor: `python scripts/agent.py --bug mentors-01 --show-steps`.
+
+**Less than 8 GB of RAM, or every reply takes minutes?** Use `--no-model` with `scripts/agent.py`. The tutor then uses a fixed plan instead of the model. You lose no marks for this.
+
+---
+
 ## Troubleshooting
 
 **`python` not found / opens the Microsoft Store (Windows)**

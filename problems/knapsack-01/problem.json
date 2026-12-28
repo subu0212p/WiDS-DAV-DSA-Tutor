@@ -1,0 +1,22 @@
+{
+  "id": "knapsack-01",
+  "title": "0/1 knapsack",
+  "statement": "There are n items, each with a weight and a value. Choose a set of items with total weight at most W and maximum total value. Each item can be taken at most once.",
+  "input_format": "First line: n and W. Then n lines: weight value.",
+  "output_format": "One integer: the maximum total value.",
+  "constraints": "1 <= n <= 100, 0 <= W <= 10^5, 1 <= weight <= 10^5, 0 <= value <= 10^9",
+  "samples": [
+    {
+      "input": "3 4\n1 15\n3 20\n4 30\n",
+      "output": "35\n"
+    },
+    {
+      "input": "2 0\n1 5\n2 6\n",
+      "output": "0\n"
+    }
+  ],
+  "complexity": "O(n * W)",
+  "time_limit": 2.0,
+  "max_n": null,
+  "growth": null
+}

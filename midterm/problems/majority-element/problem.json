@@ -1,0 +1,22 @@
+{
+  "id": "majority-element",
+  "title": "Majority element",
+  "statement": "Print the value that appears more than n/2 times, or -1 if there is none.",
+  "input_format": "First line: n. Second line: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 2*10^5, 0 <= ai <= 10^9",
+  "samples": [
+    {
+      "input": "5\n2 1 2 3 2\n",
+      "output": "2\n"
+    },
+    {
+      "input": "4\n1 2 3 4\n",
+      "output": "-1\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

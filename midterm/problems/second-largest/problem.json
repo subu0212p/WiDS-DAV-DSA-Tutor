@@ -1,0 +1,22 @@
+{
+  "id": "second-largest",
+  "title": "Second largest distinct value",
+  "statement": "Print the second largest DISTINCT value in the array, or -1 if all values are equal.",
+  "input_format": "First line: n. Second line: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 2*10^5, 0 <= ai <= 10^9",
+  "samples": [
+    {
+      "input": "5\n3 9 2 7 4\n",
+      "output": "7\n"
+    },
+    {
+      "input": "3\n5 5 5\n",
+      "output": "-1\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

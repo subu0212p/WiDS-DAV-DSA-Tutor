@@ -1,0 +1,22 @@
+{
+  "id": "lc-daily-temperatures",
+  "title": "Daily Temperatures (LeetCode format)",
+  "statement": "For each day, return how many days you have to wait for a warmer temperature (0 if never). Method: dailyTemperatures(temperatures).",
+  "input_format": "LeetCode custom testcase: temperatures as JSON on one line.",
+  "output_format": "The list as JSON.",
+  "constraints": "1 <= n <= 10^5, 30 <= t <= 100",
+  "samples": [
+    {
+      "input": "[73,74,75,71,69,72,76,73]\n",
+      "output": "[1,1,4,2,1,1,0,0]\n"
+    },
+    {
+      "input": "[30,60,90]\n",
+      "output": "[1,1,0]\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 100000,
+  "growth": "O(n) or O(n log n)"
+}

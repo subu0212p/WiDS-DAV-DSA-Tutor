@@ -1,0 +1,18 @@
+# The 20 entries for the slow modes (agent and plain). One id per line; "#" starts a comment.
+# Mentors: after the class entries are merged, add 5 class entries (to make 20) and swap in more if you like,
+# keeping every doubt type and both languages. Everyone must use the same list.
+mentors-01   # fails_hidden_test, python
+mentors-02   # fails_hidden_test, cpp, overflow
+mentors-03   # fails_hidden_test, python
+mentors-04   # approach, python
+mentors-05   # crash, python
+mentors-06   # recursion_or_pointers, cpp
+mentors-07   # wants_hints, python
+mentors-08   # fails_hidden_test, python
+mentors-09   # syntax_and_logic, python
+mentors-10   # syntax_and_logic, cpp
+mentors-11   # too_slow, python
+mentors-12   # too_slow, cpp
+mentors-13   # recursion_or_pointers, slow
+mentors-14   # why_it_works, correct
+mentors-15   # why_it_works, correct, cpp

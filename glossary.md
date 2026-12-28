@@ -167,4 +167,158 @@ What the starter code raises in every unfinished TODO. If you see it, that funct
 
 ---
 
-*Words for Weeks 2–4 (sandbox, stress test, agent, ReAct, reranker, LoRA, ...) will be added as we get there.*
+## Week 2
+
+### Running code
+
+**Process**
+A running program. When the tutor runs a student's code, it starts a new process, which has its own memory and can be stopped (killed) from outside.
+
+**stdin / stdout / stderr**
+The three "pipes" of a program: standard input (the text it reads), standard output (what it prints) and standard error (error messages). All our programs read their input from stdin and print their answer to stdout, like on Codeforces.
+
+**Exit code (return code)**
+A number a program gives back when it ends. `0` means "everything went fine"; anything else means an error. On Linux, a program killed by signal S gets exit code −S.
+
+**Signal**
+A message the operating system sends to a program, often to stop it. SIGKILL (9) = "stop now", SIGXCPU = "CPU time limit reached", SIGXFSZ = "file too big".
+
+**Sandbox**
+A safe box for running code you don't trust, with limits on time, memory, output, network and files, so a bug (or an attack) can't hurt your computer.
+
+**Verdict**
+One word that sums up a run, like on a judge: **OK** (finished), **TLE** (Time Limit Exceeded), **RE** (Runtime Error), **MLE** (Memory Limit Exceeded), **OLE** (Output Limit Exceeded). OK doesn't mean *correct*; a wrong answer is called **WA**.
+
+**Resource limit (`setrlimit`)**
+A cap the operating system enforces on a process: total memory, CPU seconds, file size. Set with Python's `resource` module (Linux/macOS only).
+
+**Audit hook**
+A Python feature: a function Python calls before sensitive actions (opening a socket, starting a program). We use it to block those actions. It's a speed bump, not a real security wall.
+
+**Container / Docker**
+A container is a box the operating system builds around a process: its own files, its own network (or none), its own limits. Docker is the most popular tool for making containers. Much stronger than an audit hook, but slower to start (~0.5–1 s).
+
+**Fork bomb**
+A program that keeps copying itself (`while True: os.fork()`) until the computer runs out of processes. Stopped by a process limit (`--pids-limit`).
+
+### Testing
+
+**Brute force**
+A solution that tries everything or follows the definition literally. Slow, but easy to check by reading it. Used as the "answer key" in stress testing.
+
+**Generator**
+A function that makes random test inputs, usually small ones.
+
+**Stress testing**
+Running the student's code and a brute force on many random inputs and comparing the answers, until they disagree.
+
+**Counterexample**
+An input where the code gives a wrong answer (or crashes, or is too slow). "Your code fails on `[-1]`."
+
+**Shrinking**
+Making a counterexample smaller while it still fails: remove elements, move numbers closer to 0. The smallest counterexample points most clearly at the bug.
+
+**Delta debugging**
+The research name for systematic shrinking (Zeller, 2002). Our greedy shrinker is a simple version.
+
+**Bug set / bug injection**
+Our benchmark of buggy programs with known bugs. Bug injection = taking correct code and adding a realistic bug on purpose.
+
+**Mutation testing**
+Bug injection done automatically (e.g. swap every `<` for `<=`, one at a time) to check how many bugs your tests catch.
+
+**False alarm (false positive)**
+Saying "there's a bug" about correct code. For a tutor, one of the worst mistakes: it makes students doubt correct work.
+
+### Complexity
+
+**Big-O (time complexity)**
+How running time grows with input size n, ignoring constant factors. O(n²): n × 10 makes time × 100.
+
+**Log-log plot / slope**
+Plotting log(time) against log(n). If time = c · nᵏ, it's a straight line with slope k, so the slope tells you the power.
+
+**Least squares / curve fitting**
+Choosing the numbers in a formula (here `a + b · f(n)`) so it's as close as possible to the measurements. `np.linalg.lstsq` does it.
+
+**Relative error**
+How far off a prediction is, as a fraction of the true value: 0.05 = 5% off. Used because our times range from 0.03 s to several seconds.
+
+**Median**
+The middle value after sorting. Unlike the average, one very slow run doesn't move it much.
+
+**Worst-case input**
+The input that makes an algorithm slowest, e.g. a sorted array for quicksort with a bad pivot. Random inputs can hide it.
+
+### Agents
+
+**Agent**
+An LLM called in a loop, which can choose to use **tools** and see their results before it answers.
+
+**Tool / tool calling**
+A function the LLM may ask us to run, described by a name, a description and its arguments. "Tool calling" = the LLM asking for one. **Native tool calling** = the API's built-in format for this (structured JSON instead of text).
+
+**JSON schema**
+A standard way to describe the shape of JSON data, e.g. "an object with a string field `stdin`". Used to tell the LLM what arguments a tool takes.
+
+**ReAct**
+**Re**asoning + **Act**ing: the model thinks, picks one tool, reads the tool's result, and repeats until it decides to finish. Our version writes each step as one JSON object: `{"thought": ..., "tool": ..., "args": {...}}`.
+
+**Observation**
+The result of a tool call, sent back to the LLM. A model that writes its own "observation" is hallucinating a tool result.
+
+**Trace**
+A saved record of everything an agent did: every thought, action and observation. The main way to debug agents.
+
+**Evidence rule**
+Our rule that the tutor may not say "your code is wrong" unless a tool result showed it failing. Enforced in code, not just asked for in the prompt.
+
+### Measuring a bug finder
+
+**Detection rate**
+Of the buggy programs, the fraction where the tutor said "bug".
+
+**Real counterexample rate**
+Of the buggy programs, the fraction where the tutor showed an input that really breaks the code (checked by running it).
+
+**Bootstrap / confidence interval**
+A way to see how much a number could change with a different sample: resample your results many times and look at the spread. "70% (95% CI 53–87%)" means "we measured 70%, but anything from 53% to 87% is plausible with this few examples".
+
+---
+
+*Words for Weeks 3–4 (router, hint ladder, leak guard, reranker, LoRA, ...) will be added as we get there.*
+
+### Added in the one-level Week 2
+
+**Sanitizer**
+Extra checks the compiler adds to a C++ program (`-fsanitize=address,undefined`). They turn silent bugs, like reading outside an array or an `int` overflow, into a clear error message with the line number.
+
+**Syntax gate**
+The first step of the tutor: if the code does not compile, find the broken lines, let the model repair only those lines, and check that nothing else changed (`verify_repair`). The tools then test the repaired copy; the student's code is never changed.
+
+**Logic first**
+The order of the reply: the logic problem (evidence and a guiding question) comes first, because that is where the learning is. Syntax fixes come after, said directly.
+
+**Big values test**
+A few small inputs that use the largest numbers the problem allows. It catches C++ overflow, which small random numbers never show.
+
+**LeetCode wrapper**
+Code that turns LeetCode-style code (`class Solution`, no input reading) into a normal program that reads stdin and prints the answer, so every tool can run it.
+
+**Pattern notes**
+The mentors' short notes in `patterns/` about common mistakes (overflow, sliding window, greedy vs DP, ...). CP-Algorithms explains algorithms; these explain mistakes.
+
+**Evidence query**
+A notes-search query built from what the tools found ("integer overflow long long"), instead of from the student's words ("wrong answer on a big test").
+
+**Leak**
+A reply that gives the answer away: corrected code, or the fix said in words. `question_is_safe` blocks the obvious ones.
+
+**Fallback plan / no-model mode**
+A fixed order of tools used when the model's replies can't be read, or when there is no model at all. Everything still works; only the guiding question comes from a template.
+
+**The four boxes (confusion matrix)**
+found (real bug, shown with an input that really fails), missed, false alarm (bug claimed on correct code), quiet (correct code, nothing claimed). Detection and false alarm rate come from these.
+
+**"k of n"**
+How every result is written in Task 6: "4 of 5 (80%)". The reader sees at once how many entries a number is based on.

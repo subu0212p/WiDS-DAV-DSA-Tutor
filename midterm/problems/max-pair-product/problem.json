@@ -1,0 +1,22 @@
+{
+  "id": "max-pair-product",
+  "title": "Maximum product of two numbers",
+  "statement": "Pick two different positions i < j. Print the largest possible a[i] * a[j]. Numbers can be negative.",
+  "input_format": "First line: n. Second line: n integers.",
+  "output_format": "One integer.",
+  "constraints": "2 <= n <= 2*10^5, |ai| <= 10^9",
+  "samples": [
+    {
+      "input": "4\n3 1 5 2\n",
+      "output": "15\n"
+    },
+    {
+      "input": "3\n-1 4 2\n",
+      "output": "8\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

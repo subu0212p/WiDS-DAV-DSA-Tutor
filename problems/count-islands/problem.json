@@ -1,0 +1,22 @@
+{
+  "id": "count-islands",
+  "title": "Count islands",
+  "statement": "A grid has land (1) and water (0) cells. Two land cells are connected if they share a side (up, down, left, right). Count the islands (groups of connected land cells).",
+  "input_format": "First line: r and c. Then r lines, each a string of c characters 0/1.",
+  "output_format": "One integer: the number of islands.",
+  "constraints": "1 <= r, c <= 1000",
+  "samples": [
+    {
+      "input": "3 4\n1100\n0100\n0011\n",
+      "output": "2\n"
+    },
+    {
+      "input": "2 2\n00\n00\n",
+      "output": "0\n"
+    }
+  ],
+  "complexity": "O(r * c)",
+  "time_limit": 2.0,
+  "max_n": 1000000,
+  "growth": "O(n) or O(n log n)"
+}

@@ -42,9 +42,9 @@ Each week you build one **layer** of the tutor, so instead of assignments you ge
 | Week | Layer | You'll learn |
 |---|---|---|
 | **[Week 1](week1/README.md)** | **Knowledge base**: search + answers with sources (RAG) | LLMs, APIs, chunking, keyword search (BM25), embeddings, evaluation |
-| Week 2 *(coming soon)* | **Code tools**: a safe sandbox, a stress tester that finds the input where your code fails, a complexity checker | Running untrusted code safely, testing, measuring growth rates |
-| Week 3 *(coming soon)* | **Agent + teaching**: a think → act loop, hint ladder, answer-leak guard | Tool use, agents, controlling LLM behaviour |
-| Week 4 *(coming soon)* | **Putting it together**: full evaluation, experiments, demo app, report | Experiment design, ablations, honest reporting |
+| **[Week 2](week2/README.md)** | **Code tools + agent** (Python and C++): a safe sandbox, a class bug set, a stress tester that finds the smallest input where your code fails, a speed checker, an agent that decides which tool to use, and an honest measurement of it all. Then the **[midterm](midterm/README.md)** | Running untrusted code safely, stress testing, measuring speed, tool use, agents, evaluation |
+| Week 3 *(coming soon)* | **Teaching + better search**: router, hint ladder, answer-leak guard, hybrid search with a reranker, first ablations | Controlling LLM behaviour, reranking, experiment design |
+| Week 4 *(coming soon)* | **Putting it together**: student memory, trace visuals, demo app, full evaluation, report | Ablations, honest reporting, product |
 
 ## How to use this repo
 
@@ -53,7 +53,7 @@ Each week you build one **layer** of the tutor, so instead of assignments you ge
 3. Every week, open `weekN/README.md`. It has:
    -  the goal of the week, in plain words
    -  resources at three levels (see below)
-   -  tasks, each going Level 1 → Level 2 → Level 3
+   -  tasks (Week 1: Level 1 → Level 2 → Level 3; from Week 2 on: one level per task)
    -  a "Done when" checklist
 4. Fill in the `TODO`s in the `tutor/` folder. Check your work with `pytest`.
 5. Write your weekly report in `reports/weekN.md` (template in each week's folder).
@@ -66,13 +66,18 @@ Each week you build one **layer** of the tutor, so instead of assignments you ge
 | 🟡 **Core** | Everyone reads/watches these. |
 | 🔴 **Go deeper** | Optional, for when you want the full picture. |
 
-### Task levels
+### Task levels (Week 1)
+
+From Week 2 on, each task has **one level** that everyone does, and every task sheet says exactly what it is worth.
+
 
 | Level | Meaning |
 |---|---|
 | **Level 1** | The basic version. Everyone does it. |
 | **Level 2** | The real thing. Everyone does it. |
 | **Level 3** | The advanced version. This is what the advanced track is about, so aim to do as much as you can. |
+
+From Week 2 on, links are labelled in words: (Start here), (Core) and (Optional), and every new idea comes with a short video.
 
 Stuck on a word? Check the **[glossary](glossary.md)**. Every term we use is explained there in plain language.
 
@@ -85,13 +90,17 @@ Stuck on a word? Check the **[glossary](glossary.md)**. Every term we use is exp
 ├── tutor/                 ← THE TUTOR'S CODE: you fill in the TODOs, week by week
 │   ├── llm.py             ←   talking to an LLM (Week 1)
 │   ├── retrieval/         ←   chunking, BM25, embeddings (Week 1)
-│   ├── eval/              ←   measuring how well things work (Week 1)
-│   └── rag.py             ←   answers with sources (Week 1)
+│   ├── eval/              ←   measuring how well things work (Weeks 1-2)
+│   ├── rag.py             ←   answers with sources (Week 1)
+│   ├── tools/             ←   sandbox, stress tester, speed checker, tool list (Week 2)
+│   └── agent.py           ←   the think → act → observe loop (Week 2)
+├── problems/              ← 15 DSA problems with correct, brute-force and test-generator code (Week 2)
 ├── scripts/               ← ready-made commands that run your code
 ├── tests/                 ← automatic checks for your TODOs (run with pytest)
 ├── benchmark/             ← our shared test questions (everyone contributes!)
 ├── week1/                 ← week 1 guide, resources and tasks
+├── week2/                 ← week 2 guide, resources and tasks
 └── reports/               ← your weekly reports go here
 ```
 
-**Ready? → [Setup](setup/setup_guide.md) → [Week 1](week1/README.md)**
+**Ready? → [Setup](setup/setup_guide.md) → [Week 1](week1/README.md) → [Week 2](week2/README.md)**

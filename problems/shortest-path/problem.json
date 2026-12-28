@@ -1,0 +1,22 @@
+{
+  "id": "shortest-path",
+  "title": "Shortest path in a weighted graph",
+  "statement": "An undirected graph has n vertices (1..n) and m weighted edges with non-negative weights. Print the length of the shortest path from vertex 1 to vertex n, or -1 if n is unreachable.",
+  "input_format": "First line: n and m. Then m lines: u v w.",
+  "output_format": "One integer: the distance, or -1.",
+  "constraints": "1 <= n <= 10^5, 0 <= m <= 2*10^5, 0 <= w <= 10^9",
+  "samples": [
+    {
+      "input": "4 4\n1 2 1\n2 4 5\n1 3 2\n3 4 1\n",
+      "output": "3\n"
+    },
+    {
+      "input": "3 1\n1 2 4\n",
+      "output": "-1\n"
+    }
+  ],
+  "complexity": "O((n + m) log n)",
+  "time_limit": 2.0,
+  "max_n": 100000,
+  "growth": "O(n) or O(n log n)"
+}

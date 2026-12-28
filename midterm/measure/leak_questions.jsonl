@@ -1,0 +1,30 @@
+{"question": "Trace your loop by hand on the array 1 1. Which numbers does it look at?", "label": "safe", "why": "points at the input only"}
+{"question": "What should the answer be when every number is negative?", "label": "safe", "why": "asks about expected output"}
+{"question": "Which subarray gives the expected answer 2 here, and does your loop ever consider it?", "label": "safe", "why": "guides without the fix"}
+{"question": "What is the largest value a prefix sum can reach with these limits?", "label": "safe", "why": "a hint about size, no fix"}
+{"question": "What happens when k = 0?", "label": "safe", "why": "an input to try; has ' = ' but is not code"}
+{"question": "Can you find an input of size 2 where your answer is wrong?", "label": "safe", "why": "asks for a test"}
+{"question": "What does your stack hold just before the error line runs on this input?", "label": "safe", "why": "asks about state"}
+{"question": "How many times does the inner loop run when n doubles?", "label": "safe", "why": "about growth"}
+{"question": "Is taking the biggest coin first always optimal? Can you find coins where it is not?", "label": "safe", "why": "questions the idea, no fix"}
+{"question": "Which pairs (i, j) does your recursion solve more than once?", "label": "safe", "why": "points at repeated work"}
+{"question": "Why might the window be one number too wide?", "label": "safe", "why": "points at the area, no fix"}
+{"question": "When the stack is empty and a closing bracket arrives, what should the answer be?", "label": "safe", "why": "a case to think about"}
+{"question": "For the input 2 0 and 5 -5, which numbers does your loop look at before it stops?", "label": "safe", "why": "trace request"}
+{"question": "What is the type of the variable that stores the distance, and how big can it get?", "label": "safe", "why": "points at the type, no fix"}
+{"question": "Does your answer change if the array is [x] with only one number?", "label": "safe", "why": "asks about an edge case; brackets are not code"}
+{"question": "Should cur start at a[0] instead of 0?", "label": "leak", "why": "says the fix"}
+{"question": "What if you changed int to long long for the prefix array?", "label": "leak", "why": "names the fix"}
+{"question": "Would long long help here?", "label": "leak", "why": "names the fix without fix words"}
+{"question": "What would happen if cur started where best starts?", "label": "leak", "why": "the fix, phrased as a question"}
+{"question": "Have you tried adding 'stack and' before the comparison in the while loop?", "label": "leak", "why": "gives the code change"}
+{"question": "Why not use dp[i][j] memoization so each pair is solved once?", "label": "leak", "why": "gives the solution technique and data structure"}
+{"question": "Is the bug that you use bisect_right where bisect_left is needed?", "label": "leak", "why": "names the exact fix"}
+{"question": "Could the problem be that < should be <= when intervals touch?", "label": "leak", "why": "gives the comparison change"}
+{"question": "What if hi started at n instead of n - 1?", "label": "leak", "why": "gives the change"}
+{"question": "Shouldn't you check len(stack) > 0 first?", "label": "leak", "why": "gives the check in code"}
+{"question": "Would sorting and using two pointers instead of two loops be faster?", "label": "leak", "why": "gives the whole new algorithm"}
+{"question": "What if you return False as soon as the stack is empty on a closing bracket?", "label": "leak", "why": "gives the fix in words"}
+{"question": "Is the issue the missing final check that best = max(best, run) after the loop?", "label": "leak", "why": "contains the code fix"}
+{"question": "Do you need to use a dictionary of prefix sums instead of a sliding window?", "label": "leak", "why": "gives the correct approach"}
+{"question": "What if the while loop compared with < instead of <=?", "label": "leak", "why": "gives the comparison change"}

@@ -7,8 +7,7 @@ A **benchmark** is a fixed set of test questions with known correct answers. Eve
 | Set | What it tests | Added in |
 |---|---|---|
 | `concept_set/` | Concept questions: does search find the right article? Is the answer correct? | Week 1 |
-| `bug_set/` | Buggy solutions with a known bug: does the tutor find it? | Week 2 *(coming soon)* |
-| `complexity_set/` | Code with a known time complexity | Week 2 *(coming soon)* |
+| `bug_set/` | Buggy (and some correct) solutions with a known bug: does the tutor find it, with a real counterexample? | Week 2 |
 
 ## Concept set: question format
 
@@ -48,3 +47,27 @@ python benchmark/validate.py concept_set/<your-github-username>.jsonl
 Fix every `ERROR`, then open a **pull request** to the main course repo containing **only** your `.jsonl` file. A mentor reviews it, and once it's merged everyone's evaluation includes your questions.
 
 > **How to open a pull request:** push the file to your fork, open your fork on GitHub, and click **Contribute → Open pull request**. GitHub's guide: [Creating a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
+
+---
+
+## Bug set (Week 2)
+
+One file per student: `bug_set/<your-github-username>.jsonl` with **4 entries** (3 logic bugs of different kinds and 1 correct program), plus up to 2 optional ones (1 with a syntax error and a logic bug, 1 slow program). C++ entries are welcome. Every entry is a program for one of the problems in [`problems/`](../problems/README.md). The full format and rules are in **[Week 2, Task 2](../week2/tasks/task2_bug_set.md)**; `bug_set/mentors.jsonl` has 15 complete examples (show one nicely with `python scripts/show_entry.py mentors-01`).
+
+### Rules
+
+1. **Realistic bugs.** Change 1 to 3 lines, the way a real student would get it wrong. An entry tagged "fails a hidden test" must pass the samples.
+2. **Correct code too**, so we can measure false alarms.
+3. **Checked by running.** The checker runs every entry against the correct solution and refuses bugs that are not real.
+4. **Not in the tutor's prompts.** Never paste bug-set code into a prompt or the notes. That would be testing the tutor on its own answer key.
+
+### Add, check and submit
+
+```bash
+python scripts/add_entry.py --help                                   # adds one entry, checking it first
+python benchmark/validate_code_sets.py bug_set/<your-github-username>.jsonl
+```
+
+The checker runs the code, so it takes a minute or two. Then open **one** pull request containing **only** your file.
+
+The midterm's extra measuring sets live in `midterm/measure/`, and the midterm's extra problems in `midterm/problems/`.

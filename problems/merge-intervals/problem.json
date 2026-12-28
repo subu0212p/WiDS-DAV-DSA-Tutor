@@ -1,0 +1,22 @@
+{
+  "id": "merge-intervals",
+  "title": "Merge intervals",
+  "statement": "Given n closed intervals [l, r] of integers, merge every pair that overlaps (shares at least one point; [1,3] and [3,5] overlap, [1,2] and [3,4] do not). Print the merged intervals sorted by start.",
+  "input_format": "First line: n. Then n lines: l r (l <= r).",
+  "output_format": "First line: k, the number of merged intervals. Then k lines: l r.",
+  "constraints": "1 <= n <= 2*10^5, 0 <= l <= r <= 10^9",
+  "samples": [
+    {
+      "input": "4\n1 3\n2 6\n8 10\n10 12\n",
+      "output": "2\n1 6\n8 12\n"
+    },
+    {
+      "input": "2\n1 2\n3 4\n",
+      "output": "2\n1 2\n3 4\n"
+    }
+  ],
+  "complexity": "O(n log n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

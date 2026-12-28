@@ -1,0 +1,18 @@
+{
+  "id": "range-sum-queries",
+  "title": "Range sum queries",
+  "statement": "Given an array and q queries (l, r), print the sum a[l] + ... + a[r] for each query. Indices are 1-based and inclusive.",
+  "input_format": "First line: n and q. Second line: n integers. Then q lines: l r.",
+  "output_format": "q lines, one sum per query.",
+  "constraints": "1 <= n, q <= 2*10^5, 1 <= l <= r <= n, |ai| <= 10^9",
+  "samples": [
+    {
+      "input": "5 3\n1 2 3 4 5\n1 3\n2 2\n1 5\n",
+      "output": "6\n2\n15\n"
+    }
+  ],
+  "complexity": "O(n + q)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "first-occurrence",
+  "title": "First occurrence in a sorted array",
+  "statement": "Given a sorted (non-decreasing) array and a value x, print the 0-based index of the first element equal to x, or -1 if x does not appear.",
+  "input_format": "First line: n and x. Second line: n integers in non-decreasing order.",
+  "output_format": "One integer: the index, or -1.",
+  "constraints": "1 <= n <= 2*10^5, |ai|, |x| <= 10^9",
+  "samples": [
+    {
+      "input": "6 3\n1 2 3 3 3 7\n",
+      "output": "2\n"
+    },
+    {
+      "input": "3 5\n1 2 4\n",
+      "output": "-1\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

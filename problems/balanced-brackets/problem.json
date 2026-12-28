@@ -1,0 +1,26 @@
+{
+  "id": "balanced-brackets",
+  "title": "Balanced brackets",
+  "statement": "Given a string of the characters ()[]{}, print YES if every bracket is closed by the matching bracket in the right order, otherwise NO.",
+  "input_format": "One line: the string (it may be empty).",
+  "output_format": "YES or NO.",
+  "constraints": "0 <= length <= 2*10^5",
+  "samples": [
+    {
+      "input": "([]{})\n",
+      "output": "YES\n"
+    },
+    {
+      "input": "([)]\n",
+      "output": "NO\n"
+    },
+    {
+      "input": "((\n",
+      "output": "NO\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

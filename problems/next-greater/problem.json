@@ -1,0 +1,18 @@
+{
+  "id": "next-greater",
+  "title": "Next greater element",
+  "statement": "For every element, print the first element to its right that is strictly greater, or -1 if there is none.",
+  "input_format": "First line: n. Second line: n integers.",
+  "output_format": "n integers on one line.",
+  "constraints": "1 <= n <= 2*10^5, |ai| <= 10^9",
+  "samples": [
+    {
+      "input": "5\n2 1 2 4 3\n",
+      "output": "4 2 4 -1 -1\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

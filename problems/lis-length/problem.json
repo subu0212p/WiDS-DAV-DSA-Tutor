@@ -1,0 +1,22 @@
+{
+  "id": "lis-length",
+  "title": "Longest strictly increasing subsequence",
+  "statement": "Find the length of the longest strictly increasing subsequence of the array (not necessarily contiguous).",
+  "input_format": "First line: n. Second line: n integers.",
+  "output_format": "One integer: the length.",
+  "constraints": "1 <= n <= 2*10^5, |ai| <= 10^9",
+  "samples": [
+    {
+      "input": "6\n3 1 2 2 5 4\n",
+      "output": "3\n"
+    },
+    {
+      "input": "3\n5 5 5\n",
+      "output": "1\n"
+    }
+  ],
+  "complexity": "O(n log n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "edit-distance",
+  "title": "Edit distance",
+  "statement": "Find the minimum number of single-character insertions, deletions and replacements that turn string s into string t.",
+  "input_format": "Two lines: s and t (lowercase letters, either may be empty).",
+  "output_format": "One integer.",
+  "constraints": "0 <= |s|, |t| <= 2000",
+  "samples": [
+    {
+      "input": "horse\nros\n",
+      "output": "3\n"
+    },
+    {
+      "input": "\nabc\n",
+      "output": "3\n"
+    }
+  ],
+  "complexity": "O(|s| * |t|)",
+  "time_limit": 2.0,
+  "max_n": 2000,
+  "growth": "O(n^2)"
+}

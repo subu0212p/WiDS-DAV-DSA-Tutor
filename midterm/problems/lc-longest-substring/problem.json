@@ -1,0 +1,26 @@
+{
+  "id": "lc-longest-substring",
+  "title": "Longest Substring Without Repeating Characters (LeetCode format)",
+  "statement": "Return the length of the longest substring of s with no repeated character. Method: lengthOfLongestSubstring(s).",
+  "input_format": "LeetCode custom testcase: s as a JSON string on one line.",
+  "output_format": "The length.",
+  "constraints": "0 <= len(s) <= 5*10^4",
+  "samples": [
+    {
+      "input": "\"abcabcbb\"\n",
+      "output": "3\n"
+    },
+    {
+      "input": "\"bbbbb\"\n",
+      "output": "1\n"
+    },
+    {
+      "input": "\"pwwkew\"\n",
+      "output": "3\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 50000,
+  "growth": "O(n) or O(n log n)"
+}

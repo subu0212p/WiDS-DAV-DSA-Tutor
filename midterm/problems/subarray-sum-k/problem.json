@@ -1,0 +1,22 @@
+{
+  "id": "subarray-sum-k",
+  "title": "Count subarrays with sum k",
+  "statement": "Count the subarrays (contiguous, non-empty) whose sum is exactly k. Numbers can be negative.",
+  "input_format": "First line: n and k. Second line: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 2*10^5, |ai| <= 10^4, |k| <= 10^9",
+  "samples": [
+    {
+      "input": "5 5\n1 2 3 2 3\n",
+      "output": "3\n"
+    },
+    {
+      "input": "3 2\n1 1 1\n",
+      "output": "2\n"
+    }
+  ],
+  "complexity": "O(n)",
+  "time_limit": 2.0,
+  "max_n": 200000,
+  "growth": "O(n) or O(n log n)"
+}

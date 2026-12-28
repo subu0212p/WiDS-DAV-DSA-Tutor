@@ -7,4 +7,7 @@ rank-bm25>=0.2.2        # only for the Task 2 Level 3 comparison
 tqdm>=4.66
 pytest>=7.4
 
+# Week 2: no new packages (sandbox, stress tester, complexity checker and agent use only the
+# standard library + numpy + openai). Docker is optional, for Task 1 Level 3.
+
 # Later weeks will add packages here; re-run `pip install -r setup/requirements.txt` each week.
