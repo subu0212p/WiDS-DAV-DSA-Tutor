@@ -127,7 +127,20 @@ def parse_action(reply: str, tool_names: list[str]) -> tuple[Action | None, str 
     The error messages matter: the agent sends them back to the model so it can fix its reply.
     """
     # TODO (Task 5)
-    raise NotImplementedError("Task 5: parse_action")
+    start, end = reply.find("{"), reply.rfind("}")
+    if start == -1 or end < start:
+        return None, "I could not find a JSON object in your reply."
+    try:
+        data = json.loads(reply[start:end + 1])
+    except json.JSONDecodeError as error:
+        return None, f"Your JSON is not valid: {error}"
+    tool = data.get("tool") if isinstance(data, dict) else None
+    if not isinstance(tool, str) or (tool != "finish" and tool not in tool_names):
+        return None, f"Unknown tool {tool!r}. Use one of: {', '.join(tool_names)}, finish"
+    args = data.get("args", {})
+    if not isinstance(args, dict):
+        return None, "args must be a JSON object, like {}"
+    return Action(data.get("thought", ""), tool, args), None
 
 
 # ----------------------------------------------------------------------------
@@ -177,7 +190,54 @@ def run_agent(ctx: Context, chat: Callable[[list[dict]], str] | None,
     and return result.
     """
     # TODO (Task 5)
-    raise NotImplementedError("Task 5: run_agent")
+    result = AgentResult()
+    messages = build_messages(ctx, tools)
+    retries_left = 1
+    if not ctx.logic_testable:
+        return result
+
+    for _ in range(max_steps if chat is not None else 0):
+        reply = chat(messages)
+        result.steps += 1
+        messages.append({"role": "assistant", "content": reply})
+        action, error = parse_action(reply, list(tools))
+
+        if error:
+            if retries_left == 0:
+                break
+            retries_left -= 1
+            result.retries += 1
+            messages.append({"role": "user", "content":
+                             f"Your reply could not be read: {error} Reply with one JSON object only."})
+            continue
+
+        if action.tool == "finish":
+            found = bool(action.args.get("found_bug"))
+            if found and not any(r.failed for r in result.evidence):
+                messages.append({"role": "user", "content": NO_EVIDENCE})
+                continue
+            result.found_bug = found
+            result.question = action.args.get("question")
+            result.transcript = messages
+            return result
+
+        r = call_tool(tools, action.tool, action.args, ctx)
+        result.evidence.append(r)
+        result.tools_used.append(action.tool)
+        messages.append({"role": "user", "content": "Result: " + r.text})
+
+    result.used_fallback = True
+    for name in fallback_plan(ctx):
+        if name not in tools or name in result.tools_used:
+            continue
+        r = call_tool(tools, name, {}, ctx)
+        result.evidence.append(r)
+        result.tools_used.append(name)
+        if r.failed:
+            break
+    result.found_bug = any(r.failed for r in result.evidence)
+    result.transcript = messages
+    return result
 
 
 # ----------------------------------------------------------------------------
@@ -278,7 +338,25 @@ def compose_reply(ctx: Context, evidence: list[ToolResult], question: str | None
     Never include corrected code.
     """
     # TODO (Task 5)
-    raise NotImplementedError("Task 5: compose_reply")
+    failed = next((r for r in evidence if r.failed), None)
+    if not ctx.logic_testable:
+        reply = ("I could not run your code until the syntax errors below are fixed, "
+                 "so I could not check the logic yet.")
+    elif failed is not None:
+        ask = question if question_is_safe(question) else template_question(evidence)
+        reply = f"What I found:\n{failed.summary}\n\nA question to think about:\n{ask}"
+    else:
+        passed = [r.summary for r in evidence if r.failed is False]
+        reply = ("I could not find a problem: "
+                 + (" ".join(passed) or "the checks I ran found nothing wrong.")
+                 + " That is evidence, not proof.")
+    if ctx.syntax_issues:
+        reply += "\n\nSyntax fixes (separate from the logic above):"
+        for issue in ctx.syntax_issues:
+            reply += f"\n- line {issue.line}: {issue.message}"
+    if notes:
+        reply += "\n\nTo read: " + "; ".join(f"{t} > {s}" for t, s in notes)
+    return reply
 
 
 # ----------------------------------------------------------------------------
